@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_background"
+    android:padding="12dp">
+
+    <!-- Header Section -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="RupeeTracker Month Desk"
+            android:textColor="#FFD0BCFF"
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:layout_alignParentStart="true" />
+
+        <TextView
+            android:id="@+id/btn_widget_action_refresh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Refresh 🔄"
+            android:textColor="#FFCAC4D0"
+            android:textSize="11sp"
+            android:layout_alignParentEnd="true"
+            android:clickable="true"
+            android:focusable="true" />
+    </RelativeLayout>
+
+    <!-- Main Content Grid -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:baselineAligned="false">
+
+        <!-- Column Left: Statistics -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.2"
+            android:orientation="vertical"
+            android:layout_marginEnd="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Total Spend"
+                android:textColor="#FFCAC4D0"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/widget_total_spend_large"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="₹0"
+                android:textColor="#FFD0BCFF"
+                android:textStyle="bold"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/widget_monthly_compare_large"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0% vs last month"
+                android:textColor="#FF34D399"
+                android:textSize="9sp"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:id="@+id/widget_txns_count_large"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Txns: 0 transactions"
+                android:textColor="#FFFFFFFF"
+                android:textSize="9sp"
+                android:layout_marginBottom="2dp" />
+
+            <TextView
+                android:id="@+id/widget_avg_daily_large"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Avg Daily: ₹0"
+                android:textColor="#FFFFFFFF"
+                android:textSize="9sp"
+                android:layout_marginBottom="2dp" />
+
+            <TextView
+                android:id="@+id/widget_highest_expense_large"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Peak: ₹0 (None)"
+                android:textColor="#FFFFFFFF"
+                android:textSize="9sp"
+                android:ellipsize="end"
+                android:maxLines="1" />
+        </LinearLayout>
+
+        <!-- Column Right: Gauge, Category Breakdown & Weekly Chart -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- Budget tracking info -->
+            <TextView
+                android:id="@+id/widget_budget_label_large"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Budget Usage: 0%"
+                android:textColor="#FFCAC4D0"
+                android:textSize="9sp" />
+
+            <ProgressBar
+                android:id="@+id/widget_budget_progress_large"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:progressDrawable="@drawable/widget_progress_bar_drawable"
+                android:max="100"
+                android:progress="0"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="2dp" />
+
+            <TextView
+                android:id="@+id/widget_top_categories_large"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Sectors: Category list"
+                android:textColor="#FFFFFFFF"
+                android:textSize="9sp"
+                android:textStyle="italic"
+                android:layout_marginBottom="4dp"
+                android:ellipsize="end"
+                android:maxLines="2" />
+
+            <ImageView
+                android:id="@+id/widget_chart_large"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Quick Action Buttons Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="28dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="6dp"
+        android:gravity="center">
+
+        <!-- History Button -->
+        <TextView
+            android:id="@+id/btn_widget_action_history"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Ledger 📜"
+            android:textSize="10sp"
+            android:textColor="#FF21005D"
+            android:background="@drawable/widget_button_reset"
+            android:layout_marginEnd="4dp"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <!-- Reports Button -->
+        <TextView
+            android:id="@+id/btn_widget_action_reports"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Reports 📊"
+            android:textSize="10sp"
+            android:textColor="#FF21005D"
+            android:background="@drawable/widget_button_reset"
+            android:layout_marginEnd="4dp"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <!-- Budget Button -->
+        <TextView
+            android:id="@+id/btn_widget_action_budget"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Budget 🎯"
+            android:textSize="10sp"
+            android:textColor="#FF21005D"
+            android:background="@drawable/widget_button_accent"
+            android:clickable="true"
+            android:focusable="true"/>
+    </LinearLayout>
+
+</LinearLayout>

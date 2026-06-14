@@ -1,0 +1,560 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_background"
+    android:padding="12dp">
+
+    <!-- Top Info / Header Section -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/widget_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="RupeeTracker FastAdd"
+            android:textColor="#FFD0BCFF"
+            android:textStyle="bold"
+            android:textSize="13sp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true" />
+
+        <TextView
+            android:id="@+id/widget_running_total"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Total: ₹0"
+            android:textColor="#FFFFFFFF"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true" />
+    </RelativeLayout>
+
+    <!-- Denominations Grid Row 1 (Coins: ₹1, ₹2, ₹5) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="6dp"
+        android:gravity="center_vertical">
+
+        <!-- C_1 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginEnd="4dp">
+            <TextView
+                android:id="@+id/btn_dec_C_1"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="-"
+                android:textColor="#FFFFFFFF"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:background="@drawable/widget_btn_minus"
+                android:clickable="true"
+                android:focusable="true"/>
+            <TextView
+                android:id="@+id/widget_qty_C_1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="₹1 ×0"
+                android:textColor="#FFFFFFFF"
+                android:textSize="11sp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp" />
+            <TextView
+                android:id="@+id/btn_inc_C_1"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="+"
+                android:textColor="#FFFFFFFF"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:background="@drawable/widget_btn_plus"
+                android:clickable="true"
+                android:focusable="true"/>
+        </LinearLayout>
+
+        <!-- C_2 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginEnd="4dp">
+            <TextView
+                android:id="@+id/btn_dec_C_2"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="-"
+                android:textColor="#FFFFFFFF"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:background="@drawable/widget_btn_minus"
+                android:clickable="true"
+                android:focusable="true"/>
+            <TextView
+                android:id="@+id/widget_qty_C_2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="₹2 ×0"
+                android:textColor="#FFFFFFFF"
+                android:textSize="11sp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp" />
+            <TextView
+                android:id="@+id/btn_inc_C_2"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="+"
+                android:textColor="#FFFFFFFF"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:background="@drawable/widget_btn_plus"
+                android:clickable="true"
+                android:focusable="true"/>
+        </LinearLayout>
+
+        <!-- C_5 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center">
+            <TextView
+                android:id="@+id/btn_dec_C_5"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="-"
+                android:textColor="#FFFFFFFF"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:background="@drawable/widget_btn_minus"
+                android:clickable="true"
+                android:focusable="true"/>
+            <TextView
+                android:id="@+id/widget_qty_C_5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="₹5 ×0"
+                android:textColor="#FFFFFFFF"
+                android:textSize="11sp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp" />
+            <TextView
+                android:id="@+id/btn_inc_C_5"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="+"
+                android:textColor="#FFFFFFFF"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:background="@drawable/widget_btn_plus"
+                android:clickable="true"
+                android:focusable="true"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Denominations Grid Row 2 (Notes: ₹10, ₹20, ₹50) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="6dp"
+        android:gravity="center_vertical">
+
+        <!-- N_10 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginEnd="4dp">
+            <TextView
+                android:id="@+id/btn_dec_N_10"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="-"
+                android:textColor="#FFFFFFFF"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:background="@drawable/widget_btn_minus"
+                android:clickable="true"
+                android:focusable="true"/>
+            <TextView
+                android:id="@+id/widget_qty_N_10"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="₹10 ×0"
+                android:textColor="#FFFFFFFF"
+                android:textSize="11sp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp" />
+            <TextView
+                android:id="@+id/btn_inc_N_10"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="+"
+                android:textColor="#FFFFFFFF"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:background="@drawable/widget_btn_plus"
+                android:clickable="true"
+                android:focusable="true"/>
+        </LinearLayout>
+
+        <!-- N_20 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginEnd="4dp">
+            <TextView
+                android:id="@+id/btn_dec_N_20"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="-"
+                android:textColor="#FFFFFFFF"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:background="@drawable/widget_btn_minus"
+                android:clickable="true"
+                android:focusable="true"/>
+            <TextView
+                android:id="@+id/widget_qty_N_20"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="₹20 ×0"
+                android:textColor="#FFFFFFFF"
+                android:textSize="11sp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp" />
+            <TextView
+                android:id="@+id/btn_inc_N_20"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="+"
+                android:textColor="#FFFFFFFF"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:background="@drawable/widget_btn_plus"
+                android:clickable="true"
+                android:focusable="true"/>
+        </LinearLayout>
+
+        <!-- N_50 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center">
+            <TextView
+                android:id="@+id/btn_dec_N_50"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="-"
+                android:textColor="#FFFFFFFF"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:background="@drawable/widget_btn_minus"
+                android:clickable="true"
+                android:focusable="true"/>
+            <TextView
+                android:id="@+id/widget_qty_N_50"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="₹50 ×0"
+                android:textColor="#FFFFFFFF"
+                android:textSize="11sp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp" />
+            <TextView
+                android:id="@+id/btn_inc_N_50"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="+"
+                android:textColor="#FFFFFFFF"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:background="@drawable/widget_btn_plus"
+                android:clickable="true"
+                android:focusable="true"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Denominations Grid Row 3 (Notes: ₹100, ₹200, ₹500) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="10dp"
+        android:gravity="center_vertical">
+
+        <!-- N_100 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginEnd="4dp">
+            <TextView
+                android:id="@+id/btn_dec_N_100"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="-"
+                android:textColor="#FFFFFFFF"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:background="@drawable/widget_btn_minus"
+                android:clickable="true"
+                android:focusable="true"/>
+            <TextView
+                android:id="@+id/widget_qty_N_100"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="₹100 ×0"
+                android:textColor="#FFFFFFFF"
+                android:textSize="11sp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp" />
+            <TextView
+                android:id="@+id/btn_inc_N_100"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="+"
+                android:textColor="#FFFFFFFF"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:background="@drawable/widget_btn_plus"
+                android:clickable="true"
+                android:focusable="true"/>
+        </LinearLayout>
+
+        <!-- N_200 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginEnd="4dp">
+            <TextView
+                android:id="@+id/btn_dec_N_200"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="-"
+                android:textColor="#FFFFFFFF"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:background="@drawable/widget_btn_minus"
+                android:clickable="true"
+                android:focusable="true"/>
+            <TextView
+                android:id="@+id/widget_qty_N_200"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="₹200 ×0"
+                android:textColor="#FFFFFFFF"
+                android:textSize="11sp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp" />
+            <TextView
+                android:id="@+id/btn_inc_N_200"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="+"
+                android:textColor="#FFFFFFFF"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:background="@drawable/widget_btn_plus"
+                android:clickable="true"
+                android:focusable="true"/>
+        </LinearLayout>
+
+        <!-- N_500 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center">
+            <TextView
+                android:id="@+id/btn_dec_N_500"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="-"
+                android:textColor="#FFFFFFFF"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:background="@drawable/widget_btn_minus"
+                android:clickable="true"
+                android:focusable="true"/>
+            <TextView
+                android:id="@+id/widget_qty_N_500"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="₹500 ×0"
+                android:textColor="#FFFFFFFF"
+                android:textSize="11sp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp" />
+            <TextView
+                android:id="@+id/btn_inc_N_500"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="+"
+                android:textColor="#FFFFFFFF"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:background="@drawable/widget_btn_plus"
+                android:clickable="true"
+                android:focusable="true"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Tag/Category Chips Row -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Select Tags/Category:"
+        android:textColor="#FFCAC4D0"
+        android:textSize="10sp"
+        android:layout_marginBottom="4dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="32dp"
+        android:orientation="horizontal"
+        android:layout_marginBottom="12dp"
+        android:gravity="center_vertical">
+
+        <!-- Food Tag -->
+        <TextView
+            android:id="@+id/chip_tag_food"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="🍽️ Food"
+            android:textSize="11sp"
+            android:textColor="#FFFFFFFF"
+            android:background="@drawable/widget_chip_normal"
+            android:layout_marginEnd="4dp"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- Transit Tag -->
+        <TextView
+            android:id="@+id/chip_tag_transit"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="🚗 Transit"
+            android:textSize="11sp"
+            android:textColor="#FFFFFFFF"
+            android:background="@drawable/widget_chip_normal"
+            android:layout_marginEnd="4dp"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- Grocery Tag -->
+        <TextView
+            android:id="@+id/chip_tag_grocery"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.2"
+            android:gravity="center"
+            android:text="🛒 Grocery"
+            android:textSize="11sp"
+            android:textColor="#FFFFFFFF"
+            android:background="@drawable/widget_chip_normal"
+            android:layout_marginEnd="4dp"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- Shop Tag -->
+        <TextView
+            android:id="@+id/chip_tag_shop"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="🛍️ Shop"
+            android:textSize="11sp"
+            android:textColor="#FFFFFFFF"
+            android:background="@drawable/widget_chip_normal"
+            android:layout_marginEnd="4dp"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- Bills Tag -->
+        <TextView
+            android:id="@+id/chip_tag_bills"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="💡 Bills"
+            android:textSize="11sp"
+            android:textColor="#FFFFFFFF"
+            android:background="@drawable/widget_chip_normal"
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- Reset Button -->
+        <TextView
+            android:id="@+id/btn_widget_reset"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Reset 🔄"
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:textColor="#FF21005D"
+            android:background="@drawable/widget_button_reset"
+            android:layout_marginEnd="8dp"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- Save Button -->
+        <TextView
+            android:id="@+id/btn_widget_save"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="2.2"
+            android:gravity="center"
+            android:text="💾 Save Expense (₹0)"
+            android:textStyle="bold"
+            android:textSize="13sp"
+            android:textColor="#FF21005D"
+            android:background="@drawable/widget_button_accent"
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
+
+</LinearLayout>
